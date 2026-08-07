@@ -116,7 +116,11 @@ def _is_matplotlib_data(obj):
 
 def irun(code):
     """
+    Run each line of Python in `code`.
+
     `code` must be a list of strings, where each string is a line of Python code.
+
+    Print unassigned expressions that are not None.
     """
     # This implementation is somewhat hackish, but it works well enough for the
     # examples that I've tried.
@@ -188,12 +192,10 @@ if __name__ == "__main__":
                 f.write('\n')
 
             print(f"Code from the 'Examples' section of {fullname} "
-                f"written to '{filename}'.")
+                  f"written to '{filename}'.")
         case 'run':
             # Run the example code.
             code = '\n'.join(code)
             exec(code)
         case 'irun':
-            # Run the example code line by line.
-            # Print unassigned expressions that are not None.
             irun(code)
