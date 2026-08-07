@@ -6,59 +6,6 @@ from numpydoc.docscrape import NumpyDocString
 import scipy
 
 
-def old_extract_example(fullname):
-    """
-    Extract the code from the Examples section of the object specified by fullname.
-
-    Returns the last part of `fullname`, and a list of strings that are the lines of
-    Python code from the Examples section.
-
-    Raises a `RuntimeError` if `fullname` cannot be imported.
-    """
-    fullname = fullname.strip()
-    parts = fullname.split('.')
-    start = '.'.join(parts[:-1])
-    try:
-        exec(f'from {start} import {parts[-1]}')
-    except Exception:
-        raise RuntimeError(f"Unable to import '{fullname}'")
-
-    rest = parts[1:]
-    obj = scipy
-    for m in rest:
-        obj = getattr(obj, m)
-
-    docstring = obj.__doc__
-
-    has_plot = False
-    has_show = False
-    ds = NumpyDocString(docstring)
-    code = []
-    current_block = []
-    prev_import = True
-    for line in ds['Examples']:
-        line = line.strip()
-        if line.startswith('>>> ') or line.startswith('... '):
-            codeline = line[4:]
-            if "import" in codeline:
-                if not prev_import:
-                    # Add a blank line before import statements.
-                    code.append('')
-                    prev_import = True
-            elif prev_import:
-                # Add a blank line after import statements.
-                code.append('')
-                prev_import = False
-            if "plt" in codeline:
-                has_plot = True
-            if "plt.show()" in codeline:
-                has_show = True
-            code.append(codeline)
-    if has_plot and not has_show:
-        code.append('plt.show()')
-    return parts[-1], code
-
-
 matplotlib_preamble = """
 # matplotlib preamble to match settings in SciPy's doc/source/conf.py
 import matplotlib as mpl
