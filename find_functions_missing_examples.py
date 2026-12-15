@@ -11,6 +11,9 @@ import scipy
 from scipy._lib.uarray import _Function
 
 
+def is_special_ufunc_wrapper(func):
+    return type(func).__qualname__ == 'ufunc_wrapper'
+
 # Note: fftpack and stats.mstats are intentionally not included.
 modules = ["cluster.hierarchy", "cluster.vq", "constants", "datasets",
            "differentiate", "fft",
@@ -35,10 +38,11 @@ for module_name in modules:
                for name in getattr(mod, "__all__", dir(mod))
                if not name.startswith("_")]
     funcs = [item for item in objects
-             if isinstance(item[1], (types.FunctionType,
-                                     types.BuiltinFunctionType,
-                                     np.ufunc,
-                                     _Function))]
+             if (isinstance(item[1], (types.FunctionType,
+                                      types.BuiltinFunctionType,
+                                      np.ufunc,
+                                      _Function))
+                 or is_special_ufunc_wrapper(item[1]))]
     noex = [item for item in funcs
             if ((module_name + "." + item[0]) not in skip and
                 (item[1].__doc__ is None or
