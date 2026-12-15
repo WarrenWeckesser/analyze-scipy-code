@@ -137,12 +137,12 @@ all_modules = ['cluster.hierarchy', 'cluster.vq', 'constants', 'datasets',
                'differentiate',
                'fft', 'fftpack', 'integrate', 'interpolate',
                'io', 'io.arff', 'io.wavfile',
-               'linalg', 'ndimage', 'odr', 'optimize',
+               'linalg', 'ndimage', 'optimize',
                'signal', 'signal.windows',
                'sparse', 'sparse.linalg', 'sparse.csgraph',
                'spatial', 'spatial.distance', 'spatial.transform',
                'special',
-               'stats', 'stats.contingency', 'stats.mstats']
+               'stats', 'stats.contingency']
 
 skip = [
     # These are actually NumPy functions:
